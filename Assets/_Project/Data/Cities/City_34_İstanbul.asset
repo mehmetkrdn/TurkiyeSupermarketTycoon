@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b30c937390b8d5a439714b26403fe5fc, type: 3}
+  m_Name: "City_34_\u0130stanbul"
+  m_EditorClassIdentifier: Tycoon.Definitions::Tycoon.Definitions.CityDefinition
+  id: 34
+  displayName: "\u0130stanbul"
+  population: 15754053
+  incomeIndex: 1.45
+  rentMultiplier: 1.8
+  laborCostMultiplier: 1.2
+  multipliersAreEstimated: 1
+  latitude: 41.01
+  longitude: 28.98

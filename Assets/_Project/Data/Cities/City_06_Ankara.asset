@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b30c937390b8d5a439714b26403fe5fc, type: 3}
+  m_Name: City_06_Ankara
+  m_EditorClassIdentifier: Tycoon.Definitions::Tycoon.Definitions.CityDefinition
+  id: '"06"'
+  displayName: 5910320
+  population: 5910320
+  incomeIndex: 1.25
+  rentMultiplier: 1.3
+  laborCostMultiplier: 1.1
+  multipliersAreEstimated: 1
+  latitude: 39.93
+  longitude: 32.85
