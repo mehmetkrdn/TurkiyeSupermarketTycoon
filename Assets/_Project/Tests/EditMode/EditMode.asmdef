@@ -1,6 +1,30 @@
 {
     "name": "EditMode",
+<<<<<<< Updated upstream
     "optionalUnityReferences": [
         "TestAssemblies"
     ]
 }
+=======
+    "rootNamespace": "",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Tycoon.Definitions",
+        "Tycoon.UO"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
+>>>>>>> Stashed changes
