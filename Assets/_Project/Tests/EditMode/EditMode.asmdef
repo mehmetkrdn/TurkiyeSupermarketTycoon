@@ -1,19 +1,16 @@
 {
     "name": "EditMode",
-<<<<<<< Updated upstream
-    "optionalUnityReferences": [
-        "TestAssemblies"
-    ]
-}
-=======
     "rootNamespace": "",
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "Tycoon.Definitions",
-        "Tycoon.UO"
+        "Tycoon.UI",
+        "Tycoon.Simulation"
     ],
-    "includePlatforms": [],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": true,
@@ -27,4 +24,3 @@
     "versionDefines": [],
     "noEngineReferences": false
 }
->>>>>>> Stashed changes

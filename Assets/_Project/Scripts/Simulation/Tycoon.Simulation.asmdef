@@ -1,0 +1,16 @@
+{
+    "name": "Tycoon.Simulation",
+    "rootNamespace": "",
+    "references": [
+        "GUID:1e7967440b67aae4b80c45ff3c60fff2"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
