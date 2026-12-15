@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68631f8721be5e84383e995a61429c1b, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: Tycoon.Definitions::Tycoon.Definitions.GameDatabase
+  cities:
+  - {fileID: 11400000, guid: 69b3d53bf4f56324196574d32102a594, type: 2}
+  - {fileID: 11400000, guid: e6d35ac8bc8da6842b50c80bf9be7471, type: 2}
+  - {fileID: 11400000, guid: c71da428c0bca004fb6b50858cf21d29, type: 2}
+  - {fileID: 11400000, guid: b7c14ea9f3d83474c95ad5071161d47b, type: 2}
+  - {fileID: 11400000, guid: 101b20f088eec5145a06cef5d04456f0, type: 2}
+  storeTypes:
+  - {fileID: 11400000, guid: bf0b0d80b8f271c41bcbee6ff7f4313b, type: 2}
+  - {fileID: 11400000, guid: 11fae4746b89cda4dade8c83cee7731c, type: 2}
+  - {fileID: 11400000, guid: 9e194fb1346953f41963718f94129ec8, type: 2}
+  products:
+  - {fileID: 11400000, guid: 9606aed563cb14040b6c99174649a5e9, type: 2}
+  - {fileID: 11400000, guid: c14eee127819a2c4186ce17ece2eb886, type: 2}
+  - {fileID: 11400000, guid: cd11c8d3b877a4e4aad6322a004b3df6, type: 2}
+  - {fileID: 11400000, guid: d8afdfad528f8b241a10811fd8039b4b, type: 2}
+  - {fileID: 11400000, guid: 56ae71e1b6def3842834ad53ad8a58fb, type: 2}

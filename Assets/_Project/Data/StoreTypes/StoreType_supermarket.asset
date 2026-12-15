@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c51722fcf0a3e364c925f8baf647688f, type: 3}
+  m_Name: StoreType_supermarket
+  m_EditorClassIdentifier: Tycoon.Definitions::Tycoon.Definitions.StoreTypeDefinition
+  id: supermarket
+  displayName: "S\xFCpermarket"
+  setupCost: 6000000
+  monthlyRent: 250000
+  dailyWagePerEmployee: 1500
+  employeeCount: 12
+  stockCapacity: 10000
+  dailyCustomerCapacity: 1500
