@@ -1,4 +1,5 @@
 using Tycoon.Definitions;
+using Tycoon.Simulation;
 using Tycoon.UI;
 using UnityEngine;
 
@@ -10,28 +11,59 @@ namespace Tycoon.Game
         [SerializeField] private GameDatabase database;
         [SerializeField] private MapView mapView;
         [SerializeField] private CityInfoPanel cityInfoPanel;
+        [SerializeField] private OpenStoreSection openStoreSection;
+        [SerializeField] private CashHud cashHud;
+
+        [Header("Yeni oyun")]
+        [SerializeField] private string companyName = "Benim Marketim";
+        [SerializeField, Min(0)] private long startingCash = 1000000;
+
+        private GameSimulation simulation;
 
         private void Start()
         {
             foreach (string error in database.Validate())
                 Debug.LogError(error, database);
 
+            var state = GameState.CreateNew(companyName, startingCash);
+            simulation = new GameSimulation(state, database.FindCity, database.FindStoreType);
+            simulation.CashChanged += cashHud.SetCash;
+
             cityInfoPanel.Hide();
-            mapView.CitySelected += cityInfoPanel.Show;
+            openStoreSection.SetStoreTypes(database.StoreTypes);
+            openStoreSection.OpenStoreRequested += OnOpenStoreRequested;
+            mapView.CitySelected += OnCitySelected;
             mapView.Build(database.Cities);
+
+            cashHud.SetCash(state.Company.Cash);
         }
+
+        private void OnCitySelected(CityDefinition city)
+        {
+            cityInfoPanel.Show(city);
+            openStoreSection.SetCity(city, type => GameSimulation.CalculateOpeningCost(type, city));
+        }
+
+        private void OnOpenStoreRequested(string cityId, string storeTypeId)
+        {
+            var result = simulation.OpenStore(cityId, storeTypeId);
+            openStoreSection.ShowResult(Describe(result), result.Success);
+        }
+
+        private static string Describe(OpenStoreResult result) => result.Error switch
+        {
+            OpenStoreError.None => $"Mağaza açıldı ({result.Store.Id}). Maliyet: {MoneyFormat.Tl(result.Cost)}",
+            OpenStoreError.NotEnoughCash => $"Yetersiz bakiye. Gereken: {MoneyFormat.Tl(result.Cost)}",
+            OpenStoreError.UnknownCity => "Şehir bulunamadı.",
+            OpenStoreError.UnknownStoreType => "Mağaza tipi bulunamadı.",
+            _ => "Bilinmeyen hata."
+        };
 
         private void OnDestroy()
         {
-            if (mapView != null)
-                mapView.CitySelected -= cityInfoPanel.Show;
+            if (mapView != null) mapView.CitySelected -= OnCitySelected;
+            if (openStoreSection != null) openStoreSection.OpenStoreRequested -= OnOpenStoreRequested;
+            if (simulation != null) simulation.CashChanged -= cashHud.SetCash;
         }
     }
 }
-
-/*
- * Neden Awake değil Start: Unity önce sahnedeki bütün Awake'leri, sonra bütün Start'ları çalıştırır. Start'a geldiğimizde panelin butonu bağlanmış oluyor.
-Neden OnDestroy'da -=: Event'e abone olan, işi bitince aboneliği bırakır. Burada sahne kapanınca ikisi de yok olduğu için sorun çıkmazdı, ama Adım 3'te paneller açılıp kapandıkça bu 
-alışkanlık bizi hafıza sızıntısından koruyacak.
-Kim kimi tanıyor: MapView panelden habersiz, panel de haritadan habersiz. İkisini sadece GameManager tanıyor ve tek satırla bağlıyor (CitySelected += Show).
-*/

@@ -1,7 +1,7 @@
 ﻿<Solution>
+  <Project Path="Tycoon.Definitions.csproj" />
   <Project Path="Tycoon.Simulation.csproj" />
   <Project Path="Tycoon.UI.csproj" />
-  <Project Path="Tycoon.Definitions.csproj" />
   <Project Path="EditMode.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Unity.2D.Welcome.csproj" />
