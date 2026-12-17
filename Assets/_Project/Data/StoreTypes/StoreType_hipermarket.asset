@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StoreType_hipermarket
   m_EditorClassIdentifier: Tycoon.Definitions::Tycoon.Definitions.StoreTypeDefinition
   id: hipermarket
-  displayName: 
+  displayName: Hipermarket
   setupCost: 25000000
   monthlyRent: 900000
   dailyWagePerEmployee: 1500

@@ -28,6 +28,7 @@ namespace Tycoon.Game
             var state = GameState.CreateNew(companyName, startingCash);
             simulation = new GameSimulation(state, database.FindCity, database.FindStoreType);
             simulation.CashChanged += cashHud.SetCash;
+            simulation.StoreOpened += OnStoreOpened;
 
             cityInfoPanel.Hide();
             openStoreSection.SetStoreTypes(database.StoreTypes);
@@ -50,6 +51,12 @@ namespace Tycoon.Game
             openStoreSection.ShowResult(Describe(result), result.Success);
         }
 
+        private void OnStoreOpened(StoreState store)
+        {
+            int count = simulation.State.Company.CountStoresInCity(store.CityId);
+            mapView.SetStoreCount(store.CityId, count);
+        }
+
         private static string Describe(OpenStoreResult result) => result.Error switch
         {
             OpenStoreError.None => $"Mağaza açıldı ({result.Store.Id}). Maliyet: {MoneyFormat.Tl(result.Cost)}",
@@ -63,7 +70,11 @@ namespace Tycoon.Game
         {
             if (mapView != null) mapView.CitySelected -= OnCitySelected;
             if (openStoreSection != null) openStoreSection.OpenStoreRequested -= OnOpenStoreRequested;
-            if (simulation != null) simulation.CashChanged -= cashHud.SetCash;
+            if (simulation != null)
+            {
+                simulation.CashChanged -= cashHud.SetCash;
+                simulation.StoreOpened -= OnStoreOpened;
+            }
         }
     }
 }

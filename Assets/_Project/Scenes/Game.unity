@@ -1754,7 +1754,7 @@ MonoBehaviour:
   openStoreSection: {fileID: 575037633}
   cashHud: {fileID: 1458088997}
   companyName: Benim Marketim
-  startingCash: 1000000000000000
+  startingCash: 10000000
 --- !u!1 &1219214210
 GameObject:
   m_ObjectHideFlags: 0

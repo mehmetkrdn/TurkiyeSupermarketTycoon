@@ -10,7 +10,8 @@ namespace Tycoon.UI
     public class CityPin : MonoBehaviour
     {
         [SerializeField] private TMP_Text label;
-
+        [SerializeField] private GameObject storeBadge; //yeni eklenen
+        [SerializeField] private TMP_Text storeCountText; //yeni eklenen
         private CityDefinition city;
         private Action<CityDefinition> onClicked;
 
@@ -24,9 +25,17 @@ namespace Tycoon.UI
             this.city = city;
             this.onClicked = onClicked;
             label.text = city.DisplayName;
-            name = $"Pin_{city.Id}"; // Hierarchy'de hangi pin hangi şehir, kolayca görülsün.
+            name = $"Pin_{city.Id}"; // Hierarchyde hangi pin hangi şehir kolayca görülsün.
+            SetStoreCount(0); // Başlangıçta mağaza sayısını 0 olarak ayarlaR)
         }
 
+        public string CityId => city != null ? city.Id : null;
+
+        public void SetStoreCount(int count)
+        {
+            storeBadge.SetActive(count > 0);
+            storeCountText.text = count.ToString();
+        }
         private void HandleClick() => onClicked?.Invoke(city);
     }
 }

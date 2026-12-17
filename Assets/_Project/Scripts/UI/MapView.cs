@@ -39,6 +39,18 @@ namespace Tycoon.UI
             }
         }
 
+        public void SetStoreCount(string cityId, int count) // Verilen şehir IDsine ait pini bulur ve mağaza sayısını günceller.
+        {
+            foreach (var pin in pins)
+            {
+                if (pin.CityId == cityId)
+                {
+                    pin.SetStoreCount(count);
+                    return;
+                }
+            }
+        }
+
         private void OnPinClicked(CityDefinition city) => CitySelected?.Invoke(city);
 
         private void Clear()
