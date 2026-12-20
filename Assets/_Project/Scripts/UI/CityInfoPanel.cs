@@ -3,6 +3,7 @@ using TMPro;
 using Tycoon.Definitions;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 namespace Tycoon.UI
 {
@@ -11,6 +12,7 @@ namespace Tycoon.UI
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text bodyText;
         [SerializeField] private Button closeButton;
+        public event Action Hidden;
 
         // Türkçe sayı biçimi: 15.754.053 ve 1,45
         private static readonly NumberFormatInfo TrNumbers = new NumberFormatInfo
@@ -40,7 +42,11 @@ namespace Tycoon.UI
             gameObject.SetActive(true);
         }
 
-        public void Hide() => gameObject.SetActive(false);
+        public void Hide()  //Şehir paneli kapanınca stok paneli de kapansın diye. Panel stok panelini tanımıyor, sadece "kapandım" diyor.
+        {
+            gameObject.SetActive(false);
+            Hidden?.Invoke();
+        }
     }
 }
 
