@@ -28,7 +28,8 @@ public class OpenStoreTests
         var state = GameState.CreateNew("Test Market", 500000m);
         sim = new GameSimulation(state,
             id => id == "16" ? bursa : null,
-            id => id == "mahalle" ? mahalle : null);
+            id => id == "mahalle" ? mahalle : null,
+            id => null);   // bu testlerde ürün gerekmiyor
     }
 
     [TearDown]

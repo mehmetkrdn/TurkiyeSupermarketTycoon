@@ -26,8 +26,7 @@ namespace Tycoon.Game
                 Debug.LogError(error, database);
 
             var state = GameState.CreateNew(companyName, startingCash);
-            simulation = new GameSimulation(state, database.FindCity, database.FindStoreType);
-            simulation.CashChanged += cashHud.SetCash;
+            simulation = new GameSimulation(state, database.FindCity, database.FindStoreType, database.FindProduct); simulation.CashChanged += cashHud.SetCash;
             simulation.StoreOpened += OnStoreOpened;
 
             cityInfoPanel.Hide();
