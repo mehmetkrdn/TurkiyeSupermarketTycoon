@@ -14,6 +14,7 @@ namespace Tycoon.Simulation
         public event Action<StoreState> StoreOpened;
         public event Action<decimal> CashChanged;
         public event Action<StoreState> StockChanged;
+        public event Action<DailyReport> DayEnded;
         public GameSimulation(
             GameState state,
             Func<string, CityDefinition> findCity,
@@ -29,6 +30,81 @@ namespace Tycoon.Simulation
         public static decimal CalculateOpeningCost(StoreTypeDefinition storeType, CityDefinition city)
         {
             return Math.Round(storeType.SetupCost * (decimal)city.RentMultiplier, 2);
+        }
+
+        public static decimal CalculateDailyWage(StoreTypeDefinition type, CityDefinition city)
+        {
+            return (decimal)type.DailyWagePerEmployee * type.EmployeeCount * (decimal)city.LaborCostMultiplier;
+        }
+
+        public static decimal CalculateDailyRent(StoreTypeDefinition type, CityDefinition city)
+        {
+            return Math.Round((decimal)type.MonthlyRent * (decimal)city.RentMultiplier / 30m, 2);
+        }
+
+        public DailyReport AdvanceDay()
+        {
+            var company = State.Company;
+            var report = new DailyReport { Day = State.Day, CashBefore = company.Cash };
+
+            foreach (var store in company.Stores)
+            {
+                var city = findCity(store.CityId);
+                var type = findStoreType(store.StoreTypeId);
+                if (city == null || type == null) continue;
+
+                var storeReport = new StoreDayReport
+                {
+                    StoreId = store.Id,
+                    CityId = store.CityId,
+                    Customers = type.DailyCustomerCapacity
+                };
+
+                bool stockChanged = false;
+
+                foreach (var item in store.Stock)
+                {
+                    var product = findProduct(item.ProductId);
+                    if (product == null) continue;
+
+                    float factor = DemandModel.PriceFactor(
+                        item.SellPrice, (decimal)product.ReferenceSellPrice, (float)city.IncomeIndex);
+                    int demand = DemandModel.DailyDemand(
+                        storeReport.Customers, (float)product.DemandPerCustomer, factor);
+
+                    int sold = Math.Min(demand, item.Quantity);
+                    decimal revenue = sold * item.SellPrice;
+
+                    if (sold > 0)
+                    {
+                        item.Quantity -= sold;
+                        stockChanged = true;
+                    }
+
+                    storeReport.Lines.Add(new ProductSaleLine
+                    {
+                        ProductId = item.ProductId,
+                        Demand = demand,
+                        UnitsSold = sold,
+                        Revenue = revenue
+                    });
+                    storeReport.Revenue += revenue;
+                }
+
+                storeReport.WageCost = CalculateDailyWage(type, city);
+                storeReport.RentCost = CalculateDailyRent(type, city);
+                report.Stores.Add(storeReport);
+
+                if (stockChanged) StockChanged?.Invoke(store);
+            }
+
+            company.Cash += report.Profit;
+            report.CashAfter = company.Cash;
+            State.Day++;
+
+            CashChanged?.Invoke(company.Cash); // (B) senin dosyandaki çağırma şekliyle aynı yap
+            DayEnded?.Invoke(report);
+            return report;
         }
 
         public OpenStoreResult OpenStore(string cityId, string storeTypeId)
