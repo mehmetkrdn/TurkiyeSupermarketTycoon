@@ -18,7 +18,8 @@ namespace Tycoon.Game
         [Header("Yeni oyun")]
         [SerializeField] private string companyName = "Benim Marketim";
         [SerializeField, Min(0)] private long startingCash = 1000000;
-
+        [SerializeField] DayHud dayHud;
+        [SerializeField] DailyReportPanel dailyReportPanel;
         private GameSimulation simulation;
         private CityDefinition selectedCity;
 
@@ -48,6 +49,10 @@ namespace Tycoon.Game
             mapView.Build(database.Cities);
 
             cashHud.SetCash(state.Company.Cash);
+
+            dayHud.EndDayClicked += OnEndDayClicked;
+            simulation.DayEnded += OnDayEnded;
+            dayHud.SetDay(state.Day);
         }
 
         private void OnCitySelected(CityDefinition city)
@@ -132,7 +137,21 @@ namespace Tycoon.Game
                 simulation.CashChanged -= cashHud.SetCash;
                 simulation.StoreOpened -= OnStoreOpened;
                 simulation.StockChanged -= stockPanel.Refresh;
+                simulation.DayEnded -= OnDayEnded;
             }
+            if (dayHud != null) dayHud.EndDayClicked -= OnEndDayClicked;
+        }
+        void OnEndDayClicked()
+        {
+            simulation.AdvanceDay();
+        }
+
+        void OnDayEnded(DailyReport report)
+        {
+            dayHud.SetDay(simulation.State.Day);
+            dailyReportPanel.Show(report,
+                id => database.FindCity(id)?.DisplayName ?? id,
+                id => database.FindProduct(id)?.DisplayName ?? id);
         }
     }
 }
