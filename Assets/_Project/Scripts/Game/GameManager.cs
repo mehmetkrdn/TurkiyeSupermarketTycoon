@@ -5,6 +5,7 @@ using Tycoon.Save;
 using Tycoon.Simulation;
 using Tycoon.UI;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Tycoon.Game
 {
@@ -20,6 +21,7 @@ namespace Tycoon.Game
         [SerializeField] private StockPanel stockPanel;
         [SerializeField] private DayHud dayHud;
         [SerializeField] private DailyReportPanel dailyReportPanel;
+        [SerializeField] private NewGameSection newGameSection;
 
         [Header("Yeni oyun")]
         [SerializeField] private string companyName = "Benim Marketim";
@@ -59,6 +61,7 @@ namespace Tycoon.Game
             mapView.Build(database.Cities);
 
             dayHud.EndDayClicked += OnEndDayClicked;
+            newGameSection.Confirmed += OnNewGameConfirmed;
 
             ShowState(state);
         }
@@ -144,6 +147,19 @@ namespace Tycoon.Game
                 stockPanel.Refresh(simulation.FindStore(storeId));   // kutuyu eski fiyata döndür
         }
 
+        // Kaydı silip sahneyi baştan açar. Start() kayıt bulamayınca yeni oyun kurar.
+        private void OnNewGameConfirmed()
+        {
+            string scene = SceneManager.GetActiveScene().name;
+            if (!Application.CanStreamedLevelBeLoaded(scene))
+            {
+                Debug.LogError($"'{scene}' sahnesi Build Profiles > Scene List'te yok. Kayıt silinmedi.");
+                return;
+            }
+            saveFile.Delete();
+            SceneManager.LoadScene(scene);
+        }
+
         private void OnEndDayClicked() => simulation.AdvanceDay();
 
         private void OnDayEnded(DailyReport report)
@@ -190,6 +206,7 @@ namespace Tycoon.Game
             if (mapView != null) mapView.CitySelected -= OnCitySelected;
             if (openStoreSection != null) openStoreSection.OpenStoreRequested -= OnOpenStoreRequested;
             if (cityInfoPanel != null) cityInfoPanel.Hidden -= stockPanel.Hide;
+            if (newGameSection != null) newGameSection.Confirmed -= OnNewGameConfirmed;
             if (dayHud != null) dayHud.EndDayClicked -= OnEndDayClicked;
             if (stockPanel != null)
             {
