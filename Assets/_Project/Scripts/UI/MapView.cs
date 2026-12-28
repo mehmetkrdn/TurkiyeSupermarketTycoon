@@ -16,6 +16,7 @@ namespace Tycoon.UI
         public event Action<CityDefinition> CitySelected;
 
         private readonly List<CityPin> pins = new();
+        private float zoom = 1f;
 
         public void Build(IReadOnlyList<CityDefinition> cities)
         {
@@ -35,11 +36,20 @@ namespace Tycoon.UI
                 rt.anchoredPosition = Vector2.zero;
 
                 pin.Setup(city, OnPinClicked);
+                pin.SetZoom(zoom);
                 pins.Add(pin);
             }
         }
 
-        public void SetStoreCount(string cityId, int count) // Verilen şehir IDsine ait pini bulur ve mağaza sayısını günceller.
+        // MapZoom'un ZoomChanged event'i buraya bağlanıyor.
+        public void SetZoom(float newZoom)
+        {
+            zoom = newZoom;
+            foreach (var pin in pins)
+                pin.SetZoom(zoom);
+        }
+
+        public void SetStoreCount(string cityId, int count)
         {
             foreach (var pin in pins)
             {
@@ -61,8 +71,3 @@ namespace Tycoon.UI
         }
     }
 }
-
-/*
- Anchor numarası: uGUI'de anchor, bir objenin ebeveyninin neresine bağlı olduğunu oranla söyler. Anchor'ı (0.18, 0.79) yapıp pozisyonu sıfırlayınca pin, ekran boyutu ne olursa olsun 
-haritanın tam o noktasında duruyor. Piksel hesabı yapmaya gerek kalmıyor.
-*/

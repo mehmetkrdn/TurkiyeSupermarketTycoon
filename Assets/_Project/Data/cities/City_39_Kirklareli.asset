@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b30c937390b8d5a439714b26403fe5fc, type: 3}
+  m_Name: City_39_Kirklareli
+  m_EditorClassIdentifier: Tycoon.Definitions::Tycoon.Definitions.CityDefinition
+  id: 39
+  displayName: "K\u0131rklareli"
+  population: 379595
+  incomeIndex: 1.05
+  rentMultiplier: 1
+  laborCostMultiplier: 1
+  multipliersAreEstimated: 1
+  latitude: 41.74
+  longitude: 27.23

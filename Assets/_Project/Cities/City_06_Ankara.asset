@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b30c937390b8d5a439714b26403fe5fc, type: 3}
   m_Name: City_06_Ankara
   m_EditorClassIdentifier: Tycoon.Definitions::Tycoon.Definitions.CityDefinition
-  id: '"06"'
+  id: 06
   displayName: Ankara
   population: 5910320
   incomeIndex: 1.25

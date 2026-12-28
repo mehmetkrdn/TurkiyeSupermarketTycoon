@@ -20,6 +20,7 @@ namespace Tycoon.Game
         [SerializeField, Min(0)] private long startingCash = 1000000;
         [SerializeField] DayHud dayHud;
         [SerializeField] DailyReportPanel dailyReportPanel;
+        [SerializeField] private MapZoom mapZoom;
         private GameSimulation simulation;
         private CityDefinition selectedCity;
 
@@ -46,6 +47,7 @@ namespace Tycoon.Game
             stockPanel.Hide();
 
             mapView.CitySelected += OnCitySelected;
+            mapZoom.ZoomChanged += mapView.SetZoom;
             mapView.Build(database.Cities);
 
             cashHud.SetCash(state.Company.Cash);
@@ -140,6 +142,7 @@ namespace Tycoon.Game
                 simulation.DayEnded -= OnDayEnded;
             }
             if (dayHud != null) dayHud.EndDayClicked -= OnEndDayClicked;
+            if (mapZoom != null) mapZoom.ZoomChanged -= mapView.SetZoom;
         }
         void OnEndDayClicked()
         {

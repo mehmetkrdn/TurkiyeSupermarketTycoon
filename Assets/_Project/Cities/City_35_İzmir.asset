@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "City_35_\u0130zmir"
   m_EditorClassIdentifier: Tycoon.Definitions::Tycoon.Definitions.CityDefinition
   id: 35
-  displayName: Izmir
+  displayName: "\u0130zmir"
   population: 4504185
   incomeIndex: 1.2
   rentMultiplier: 1.4
