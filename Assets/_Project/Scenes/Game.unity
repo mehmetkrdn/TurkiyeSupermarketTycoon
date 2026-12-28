@@ -3703,15 +3703,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tycoon.Game.GameManager
   database: {fileID: 11400000, guid: ddc28326db5cc9140928437d0e105cba, type: 2}
   mapView: {fileID: 1227815526}
+  mapZoom: {fileID: 4061264}
   cityInfoPanel: {fileID: 53949502}
   openStoreSection: {fileID: 575037633}
   cashHud: {fileID: 1458088997}
   stockPanel: {fileID: 957149633}
-  companyName: Benim Marketim
-  startingCash: 10000000
   dayHud: {fileID: 1180587030}
   dailyReportPanel: {fileID: 1626853974}
-  mapZoom: {fileID: 4061264}
+  companyName: Benim Marketim
+  startingCash: 10000000
 --- !u!1 &1180587028
 GameObject:
   m_ObjectHideFlags: 0

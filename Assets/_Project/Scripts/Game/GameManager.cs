@@ -1,4 +1,7 @@
+using System;
+using System.IO;
 using Tycoon.Definitions;
+using Tycoon.Save;
 using Tycoon.Simulation;
 using Tycoon.UI;
 using UnityEngine;
@@ -10,30 +13,35 @@ namespace Tycoon.Game
     {
         [SerializeField] private GameDatabase database;
         [SerializeField] private MapView mapView;
+        [SerializeField] private MapZoom mapZoom;
         [SerializeField] private CityInfoPanel cityInfoPanel;
         [SerializeField] private OpenStoreSection openStoreSection;
         [SerializeField] private CashHud cashHud;
         [SerializeField] private StockPanel stockPanel;
+        [SerializeField] private DayHud dayHud;
+        [SerializeField] private DailyReportPanel dailyReportPanel;
 
         [Header("Yeni oyun")]
         [SerializeField] private string companyName = "Benim Marketim";
         [SerializeField, Min(0)] private long startingCash = 1000000;
-        [SerializeField] DayHud dayHud;
-        [SerializeField] DailyReportPanel dailyReportPanel;
-        [SerializeField] private MapZoom mapZoom;
+
         private GameSimulation simulation;
         private CityDefinition selectedCity;
+        private SaveFile saveFile;
 
         private void Start()
         {
             foreach (string error in database.Validate())
                 Debug.LogError(error, database);
 
-            var state = GameState.CreateNew(companyName, startingCash);
+            saveFile = new SaveFile(Path.Combine(Application.persistentDataPath, "save.json"));
+            GameState state = LoadOrCreate();
+
             simulation = new GameSimulation(state, database.FindCity, database.FindStoreType, database.FindProduct);
             simulation.CashChanged += cashHud.SetCash;
             simulation.StoreOpened += OnStoreOpened;
             simulation.StockChanged += stockPanel.Refresh;
+            simulation.DayEnded += OnDayEnded;
 
             cityInfoPanel.Hidden += stockPanel.Hide;
             cityInfoPanel.Hide();
@@ -50,12 +58,53 @@ namespace Tycoon.Game
             mapZoom.ZoomChanged += mapView.SetZoom;
             mapView.Build(database.Cities);
 
-            cashHud.SetCash(state.Company.Cash);
-
             dayHud.EndDayClicked += OnEndDayClicked;
-            simulation.DayEnded += OnDayEnded;
-            dayHud.SetDay(state.Day);
+
+            ShowState(state);
         }
+
+        // Kayıt varsa yükler, yoksa ya da okunamıyorsa yeni oyun başlatır.
+        private GameState LoadOrCreate()
+        {
+            if (saveFile.Exists)
+            {
+                if (saveFile.TryLoad(out GameState loaded, out string error)) return loaded;
+
+                Debug.LogError($"Kayıt yüklenemedi, yeni oyun başlıyor. {error}");
+                saveFile.SetAside();
+            }
+            return GameState.CreateNew(companyName, startingCash);
+        }
+
+        // Ekranı durumdan doldurur: kasa, gün ve haritadaki mağaza rozetleri.
+        private void ShowState(GameState state)
+        {
+            cashHud.SetCash(state.Company.Cash);
+            dayHud.SetDay(state.Day);
+            foreach (StoreState store in state.Company.Stores)
+                mapView.SetStoreCount(store.CityId, state.Company.CountStoresInCity(store.CityId));
+        }
+
+        private void SaveGame()
+        {
+            if (simulation == null) return;
+            try
+            {
+                saveFile.Save(simulation.State);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogError("Oyun kaydedilemedi: " + e.Message);
+            }
+        }
+
+        // Telefonda oyun arka plana atılınca, bilgisayarda oyun kapanınca çalışır.
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused) SaveGame();
+        }
+
+        private void OnApplicationQuit() => SaveGame();
 
         private void OnCitySelected(CityDefinition city)
         {
@@ -95,6 +144,17 @@ namespace Tycoon.Game
                 stockPanel.Refresh(simulation.FindStore(storeId));   // kutuyu eski fiyata döndür
         }
 
+        private void OnEndDayClicked() => simulation.AdvanceDay();
+
+        private void OnDayEnded(DailyReport report)
+        {
+            dayHud.SetDay(simulation.State.Day);
+            dailyReportPanel.Show(report,
+                id => database.FindCity(id)?.DisplayName ?? id,
+                id => database.FindProduct(id)?.DisplayName ?? id);
+            SaveGame();
+        }
+
         private static string Describe(OpenStoreResult result) => result.Error switch
         {
             OpenStoreError.None => $"Mağaza açıldı ({result.Store.Id}). Maliyet: {MoneyFormat.Tl(result.Cost)}",
@@ -126,9 +186,11 @@ namespace Tycoon.Game
 
         private void OnDestroy()
         {
+            if (mapZoom != null) mapZoom.ZoomChanged -= mapView.SetZoom;
             if (mapView != null) mapView.CitySelected -= OnCitySelected;
             if (openStoreSection != null) openStoreSection.OpenStoreRequested -= OnOpenStoreRequested;
             if (cityInfoPanel != null) cityInfoPanel.Hidden -= stockPanel.Hide;
+            if (dayHud != null) dayHud.EndDayClicked -= OnEndDayClicked;
             if (stockPanel != null)
             {
                 stockPanel.BuyRequested -= OnBuyRequested;
@@ -141,22 +203,6 @@ namespace Tycoon.Game
                 simulation.StockChanged -= stockPanel.Refresh;
                 simulation.DayEnded -= OnDayEnded;
             }
-            if (dayHud != null) dayHud.EndDayClicked -= OnEndDayClicked;
-            if (mapZoom != null) mapZoom.ZoomChanged -= mapView.SetZoom;
-        }
-        void OnEndDayClicked()
-        {
-            simulation.AdvanceDay();
-        }
-
-        void OnDayEnded(DailyReport report)
-        {
-            dayHud.SetDay(simulation.State.Day);
-            dailyReportPanel.Show(report,
-                id => database.FindCity(id)?.DisplayName ?? id,
-                id => database.FindProduct(id)?.DisplayName ?? id);
         }
     }
 }
-
-//parametreye göre describe fonksiyonu çağrılır overload işlemi.

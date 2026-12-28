@@ -6,7 +6,8 @@
         "UnityEditor.TestRunner",
         "Tycoon.Definitions",
         "Tycoon.UI",
-        "Tycoon.Simulation"
+        "Tycoon.Simulation",
+        "Tycoon.Save"
     ],
     "includePlatforms": [
         "Editor"
